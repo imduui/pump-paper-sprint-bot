@@ -197,7 +197,7 @@ await runBot({
       let exit = false;
       if (flattenAll) exit = true;
       else if (gain <= -0.14) exit = true;                                   // stop loss
-      else if (h && h.peakPrice / entry - 1 >= 0.20 && fromPeak <= -0.12) exit = true; // trailing
+      else if (h && h.peakPrice / entry - 1 >= 0.20 && fromPeak <= -0.11) exit = true; // trailing: bank winners before a sharp reversal gives the gain back
       else if (gain >= 1.6) exit = true;
       else if (age > 12_000 && gain < 0.6) exit = true; // max hold: recycle capital
       else if (gain >= 0.35 && fromPeak <= -0.08) exit = true; // lock in a solid win                                     // take the win
